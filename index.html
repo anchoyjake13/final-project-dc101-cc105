@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Information System</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header>
+    <h1>Student Information System</h1>
+    <div class="toolbar">
+      <input id="search" type="text" placeholder="Search by name, number, email, course"/>
+      <select id="sort">
+        <option value="created_at">Newest</option>
+        <option value="student_number">Student Number</option>
+        <option value="first_name">First Name</option>
+        <option value="last_name">Last Name</option>
+        <option value="email">Email</option>
+        <option value="course">Course</option>
+        <option value="year_level">Year Level</option>
+      </select>
+      <select id="order">
+        <option value="desc">Desc</option>
+        <option value="asc">Asc</option>
+      </select>
+      <button id="refresh">Refresh</button>
+      <button id="openModal">Add Student</button>
+    </div>
+  </header>
+
+  <main>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Student #</th>
+          <th>First</th>
+          <th>Last</th>
+          <th>Email</th>
+          <th>Course</th>
+          <th>Year</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="modalTitle">Add Student</h2>
+      <form id="studentForm">
+        <input type="hidden" id="id"/>
+        <div class="grid">
+          <label>Student Number
+            <input id="student_number" required maxlength="20"/>
+          </label>
+          <label>First Name
+            <input id="first_name" required maxlength="100"/>
+          </label>
+          <label>Last Name
+            <input id="last_name" required maxlength="100"/>
+          </label>
+          <label>Email
+            <input id="email" type="email" required maxlength="150"/>
+          </label>
+          <label>Course
+            <input id="course" required maxlength="100"/>
+          </label>
+          <label>Year Level
+            <input id="year_level" type="number" min="1" max="5" required/>
+          </label>
+        </div>
+        <div class="actions">
+          <button type="submit" id="saveBtn">Save</button>
+          <button type="button" id="cancelBtn">Cancel</button>
+        </div>
+        <p id="formError" class="error"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
